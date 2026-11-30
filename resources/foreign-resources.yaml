@@ -3,9 +3,9 @@ Mermaid:
   license: MIT
   authors: Knut Sveidqvist and contributors
   type: file
-  version: 12.3.0
-  src: https://cdn.jsdelivr.net/npm/mermaid@12.3.0/dist/mermaid.min.js
-  integrity: sha384-HHW54r639fK42Ip0coGF3mz8oSiGn0eEoWNTLs75X7H63pLSDBa0Tqs0RwGmLlXE
+  version: 12.4.0
+  src: https://cdn.jsdelivr.net/npm/mermaid@12.4.0/dist/mermaid.min.js
+  integrity: sha384-n1jHfucCtiftsu9hl/KCcarRUTI3jLj33rYUj5vXdu3PkUfNVZh6p9TcXnwiHLv/
 
 Panzoom:
   homepage: https://timmywil.com/panzoom/
