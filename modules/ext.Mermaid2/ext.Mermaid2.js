@@ -5,28 +5,22 @@ $.when(
 ).then(
 	// loading successful
 	() => {
-		const rootClasses = document.documentElement.classList;
-
-		// determine dark mode status
-		let darkMode = rootClasses.contains( 'skin-theme-clientpref-night' )
-			|| ( rootClasses.contains( 'skin-theme-clientpref-os' ) && window.matchMedia( '(prefers-color-scheme: dark)' ).matches );
-
 		// initialize Mermaid
 		mermaid.initialize( {
 			securityLevel: 'strict',
 			startOnLoad: false, // done on wikipage.content hook
-			logLevel: 'error',
-			theme: darkMode ? 'dark' : 'forest'
+			theme: 'auto'
 		} );
 
 		mw.hook( 'wikipage.content' ).add( ( $content ) => {
+			// render Mermaid diagrams
 			mermaid.run( {
 				nodes: $content.find( '.mermaid' ), // limit scope to $content
-				postRenderCallback: ( id ) => {
+				postRenderCallback: ( id ) => { // after rendering
 					const element = document.getElementById( id );
 					const dataset = element.parentElement.dataset;
 
-					// disable if requested
+					// don't set up (disable) Panzoom if requested
 					if ( dataset.panzoom === 'off' ) {
 						return;
 					}
@@ -39,7 +33,8 @@ $.when(
 					} );
 					element.parentElement.addEventListener( 'wheel', panzoom.zoomWithWheel );
 				}
-			} ).then( () => {
+			} ).then( () => { // after Panzoom setup
+				// fire post-run hook
 				mw.hook( 'ext.Mermaid2.postRun' ).fire( $content );
 			} );
 		} );

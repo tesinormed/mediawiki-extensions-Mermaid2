@@ -31,18 +31,18 @@ class Hooks implements ParserFirstCallInitHook {
 			return '';
 		}
 
+		$scriptPath = $this->mainConfig->get( MainConfigNames::ExtensionAssetsPath ) . '/Mermaid2/resources/';
+
 		// add Mermaid to the page
 		$parser->getOutput()->addModules( [ 'ext.Mermaid2' ] );
 		// loaded later using mw.loader.getScript
 		$parser->getOutput()->setJsConfigVar(
 			'wgMermaid2ScriptUrl',
-			$this->mainConfig->get( MainConfigNames::ExtensionAssetsPath )
-				. '/Mermaid2/resources/Mermaid/mermaid.min.js'
+			$scriptPath . 'Mermaid/mermaid.min.js'
 		);
 		$parser->getOutput()->setJsConfigVar(
 			'wgMermaid2PanzoomScriptUrl',
-			$this->mainConfig->get( MainConfigNames::ExtensionAssetsPath )
-				. '/Mermaid2/resources/Panzoom/panzoom.min.js'
+			$scriptPath . 'Panzoom/panzoom.min.js'
 		);
 
 		$attribs = Sanitizer::validateTagAttributes( $params, element: 'pre' );
